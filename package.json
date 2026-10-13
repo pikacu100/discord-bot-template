@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Minimální šablona Discord bota (discord.js + slash příkazy)",
+  "description": "Minimal Discord bot template (discord.js + slash commands)",
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"

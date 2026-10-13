@@ -13,14 +13,14 @@ const clientId = process.env.DISCORD_CLIENT_ID;
 const guildId = process.env.DISCORD_GUILD_ID;
 
 if (!token || !clientId) {
-  console.error('Chybí DISCORD_TOKEN nebo DISCORD_CLIENT_ID v .env');
+  console.error('Missing DISCORD_TOKEN or DISCORD_CLIENT_ID in .env');
   process.exit(1);
 }
 
 const commands = [
   new SlashCommandBuilder()
     .setName('ping')
-    .setDescription('Odpoví Pong!')
+    .setDescription('Replies with Pong!')
     .toJSON(),
 ];
 
@@ -31,11 +31,11 @@ async function registerCommands() {
     await rest.put(Routes.applicationGuildCommands(clientId, guildId), {
       body: commands,
     });
-    console.log('Slash příkazy registrovány pro guild (okamžitě).');
+    console.log('Slash commands registered for guild (instant).');
   } else {
     await rest.put(Routes.applicationCommands(clientId), { body: commands });
     console.log(
-      'Globální slash příkazy registrovány (propagace může trvat až hodinu).',
+      'Global slash commands registered (propagation may take up to an hour).',
     );
   }
 }
@@ -43,7 +43,7 @@ async function registerCommands() {
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 client.once(Events.ClientReady, (readyClient) => {
-  console.log(`Přihlášen jako ${readyClient.user.tag}`);
+  console.log(`Logged in as ${readyClient.user.tag}`);
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {
